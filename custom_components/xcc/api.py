@@ -22,7 +22,9 @@ class XCCApi:
         self.password = password
         self.session = session
 
-    async def _request(self, method: str, path: str, **kwargs: Any) -> Any:
+    async def _request(
+        self, method: str, path: str, *, retry_after_login: bool = False, **kwargs: Any
+    ) -> Any:
         try:
             async with self.session.request(
                 method,
@@ -32,6 +34,13 @@ class XCCApi:
                 **kwargs,
             ) as response:
                 if response.status == 401:
+                    if retry_after_login:
+                        # The controller may discard its session when it reboots.
+                        # This session is dedicated to this config entry, so it is
+                        # safe to discard the stale cookie before authenticating.
+                        self.session.cookie_jar.clear()
+                        await self.async_login()
+                        return await self._request(method, path, **kwargs)
                     raise XCCApiError("invalid_auth")
                 if response.status >= 400:
                     raise XCCApiError(f"http_{response.status}")
@@ -51,7 +60,9 @@ class XCCApi:
 
     async def async_get_functions(self) -> dict[str, dict[str, Any]]:
         """Fetch current component state and normalize it to an ID map."""
-        data = await self._request("GET", "/functions.json?status&extended")
+        data = await self._request(
+            "GET", "/functions.json?status&extended", retry_after_login=True
+        )
         if isinstance(data, list):
             return {
                 str(item["id"]): item
@@ -99,6 +110,7 @@ class XCCApi:
         data = await self._request(
             "POST",
             "/getData.json?status&extended",
+            retry_after_login=True,
             json=mask,
         )
         if not isinstance(data, dict):
