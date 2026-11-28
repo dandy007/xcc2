@@ -12,6 +12,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import XCCConfigEntry
 from .entity import XCCEntity
+from .energy import XCCEnergySensor, XCCEstimatedPowerSensor
 
 
 async def async_setup_entry(
@@ -19,7 +20,7 @@ async def async_setup_entry(
 ) -> None:
     """Set up read-only sensors for scalar component properties."""
     coordinator = entry.runtime_data
-    entities: list[XCCSensor] = []
+    entities: list[SensorEntity] = []
 
     for component_id, component in coordinator.data.components.items():
         for path, value in _scalar_values(component):
@@ -57,6 +58,16 @@ async def async_setup_entry(
                         value,
                     )
                 )
+    entities.extend(
+        [
+            XCCEstimatedPowerSensor(coordinator, entry),
+            XCCEnergySensor(coordinator, entry, None),
+            XCCEnergySensor(coordinator, entry, "daily"),
+            XCCEnergySensor(coordinator, entry, "weekly"),
+            XCCEnergySensor(coordinator, entry, "monthly"),
+            XCCEnergySensor(coordinator, entry, "yearly"),
+        ]
+    )
     async_add_entities(entities)
 
 

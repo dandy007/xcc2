@@ -19,5 +19,17 @@
       "http_404": "The controller API was not found. Check the address.",
       "unknown": "An unexpected error occurred."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Estimated electrical power",
+        "description": "Power is estimated for a three-phase motor as √3 × line-to-line voltage × current × power factor. This is approximate if inverter current differs from grid current.",
+        "data": {
+          "line_voltage": "Line-to-line voltage (V)",
+          "power_factor": "Power factor (cos φ)"
+        }
+      }
+    }
   }
 }

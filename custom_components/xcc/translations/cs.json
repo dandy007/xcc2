@@ -19,5 +19,17 @@
       "http_404": "API regulátoru nebylo nalezeno. Zkontrolujte adresu.",
       "unknown": "Nastala neočekávaná chyba."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Odhad elektrického příkonu",
+        "description": "Příkon se odhaduje pro třífázový motor jako √3 × napětí mezi fázemi × proud × účiník. Výsledek je orientační, pokud proud měniče neodpovídá síťovému proudu.",
+        "data": {
+          "line_voltage": "Napětí mezi fázemi (V)",
+          "power_factor": "Účiník (cos φ)"
+        }
+      }
+    }
   }
 }

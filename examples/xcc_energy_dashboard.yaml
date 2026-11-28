@@ -1,0 +1,38 @@
+type: vertical-stack
+cards:
+  - type: statistics-graph
+    title: Denní spotřeba XCC
+    chart_type: bar
+    period: day
+    days_to_show: 30
+    stat_types:
+      - change
+    entities:
+      - sensor.odhadovana_spotreba_celkem
+  - type: statistics-graph
+    title: Týdenní spotřeba XCC
+    chart_type: bar
+    period: week
+    days_to_show: 84
+    stat_types:
+      - change
+    entities:
+      - sensor.odhadovana_spotreba_celkem
+  - type: statistics-graph
+    title: Měsíční spotřeba XCC
+    chart_type: bar
+    period: month
+    days_to_show: 365
+    stat_types:
+      - change
+    entities:
+      - sensor.odhadovana_spotreba_celkem
+  - type: statistics-graph
+    title: Roční spotřeba XCC
+    chart_type: bar
+    period: year
+    days_to_show: 1825
+    stat_types:
+      - change
+    entities:
+      - sensor.odhadovana_spotreba_celkem
