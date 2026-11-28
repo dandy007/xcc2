@@ -25,6 +25,7 @@ _PROPERTY_LABELS = {
     "enabled": "Povoleno",
     "error": "Chyba",
     "errorcode": "Kód chyby",
+    "externalrun": "Externí ohřev",
     "fanlo": "Otáčky dolního ventilátoru",
     "fanup": "Otáčky horního ventilátoru",
     "frequency": "Frekvence",

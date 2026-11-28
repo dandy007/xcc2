@@ -73,6 +73,28 @@ class XCCApi:
             return {str(key): value for key, value in data.items() if isinstance(value, dict)}
         raise XCCApiError("invalid_response")
 
+    async def async_get_tuv_external_heating(
+        self, component_ids: list[str]
+    ) -> dict[str, dict[str, Any]]:
+        """Fetch actual external DHW heater run states for TUV components."""
+        if not component_ids:
+            return {}
+
+        mask = {component_id: {"externalRun": 1} for component_id in component_ids}
+        data = await self._request(
+            "POST",
+            "/getData.json?status",
+            retry_after_login=True,
+            json=mask,
+        )
+        if not isinstance(data, dict):
+            raise XCCApiError("invalid_response")
+        return {
+            component_id: values
+            for component_id, values in data.items()
+            if component_id in component_ids and isinstance(values, dict)
+        }
+
     async def async_get_extended_data(self) -> dict[str, Any]:
         """Fetch the global status and heat-pump unit projection."""
         unit_mask = {

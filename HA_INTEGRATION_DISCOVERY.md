@@ -57,6 +57,8 @@ Viditelné záložky jsou Informace, Sanitace a Pokročilé.
 
 **Pozorováno v datovém objektu:** `enabled`, `running`, `actTemp`, `reqTemp`, `reqProp` a `button`.
 
+Původní klient xCC pro stav indikátoru externího ohřevu čte vlastnost `externalRun` (`false` = neaktivní, `true` = aktivní); zobrazení indikátoru je podmíněno `tuvOut.output == 1`. `externalUse` je volba zdroje ohřevu, nikoli skutečný stav jeho výstupu. Protože `externalRun` chybí v projekci `functions.json?status`, HA integrace jej pro komponenty TUV načítá zvláštní read-only maskou přes `getData.json?status`.
+
 ### Bivalence
 
 Detail obsahuje režim vypnuto / automatický / zapnuto, hysterezi, venkovní teplotní mez pro povolení, čas do sepnutí, hysterezi spínání a minimální dobu běhu. Tyto položky popisují konfiguraci a stav stránky; integrace podle zadání nemá režim měnit.

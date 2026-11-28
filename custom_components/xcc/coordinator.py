@@ -37,6 +37,15 @@ class XCCCoordinator(DataUpdateCoordinator):
     async def _async_update_data(self):
         try:
             components = await self.api.async_get_functions()
+            tuv_ids = [
+                component_id
+                for component_id, component in components.items()
+                if component.get("TYPE") == "xcc.component.Tuv"
+            ]
+            tuv_states = await self.api.async_get_tuv_external_heating(tuv_ids)
+            for component_id, values in tuv_states.items():
+                components[component_id].update(values)
+
             extended = await self.api.async_get_extended_data()
             global_data = _find_global_data(extended)
             units = _safe_units(global_data.pop("units", None))

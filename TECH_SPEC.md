@@ -374,7 +374,7 @@ Aplikace pracuje s těmito základními třídami komponent:
 | Typ třídy | Význam v systému | Klíčové parametry / vlastnosti |
 |---|---|---|
 | `xcc.component.TopnyOkruh` | Topný / chladicí okruh | `on`, `reqTemp`, `actTemp`, `operationMode` (`HEAT`/`COOL`), `natop` |
-| `xcc.component.Tuv` | Příprava teplé vody | `on`, `reqTemp`, `actTemp`, `cirkulace`, `antiledionella` |
+| `xcc.component.Tuv` | Příprava teplé vody | `on`, `reqTemp`, `actTemp`, `cirkulace`, `antiledionella`; stav externího výstupu `externalRun` |
 | `xcc.component.HeatPump` | Jednotka tepelného čerpadla | `status`, kompresor, provozní frekvence, průtok, tlaky |
 | `xcc.component.Regulator` | Ekvitermní regulátor | Křivka, vliv prostoru, limity, útlumy |
 | `xcc.component.TempOut` | Venkovní snímač teploty | `actTemp`, filtrovaná teplota |

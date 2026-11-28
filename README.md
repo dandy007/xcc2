@@ -2,7 +2,7 @@
 
 Vlastní integrace pro čtení stavů regulátoru XCC přes jeho HTTP JSON API. Data se obnovují každých 10 sekund.
 
-Integrace vytváří zařízení pro každou komponentu PLC a automaticky vystaví její skalární hodnoty jako senzory. Přidává také systémové senzory a senzory jednotlivých tepelných čerpadel, včetně teplot, proudu, výkonu a otáček. Booleovské hodnoty se zobrazí jako binární senzory. Integrace je pouze pro čtení.
+Integrace vytváří zařízení pro každou komponentu PLC a automaticky vystaví její skalární hodnoty jako senzory. U komponenty TUV čte také stav `externalRun` a vystaví jej jako binární senzor **Externí ohřev** (aktivní/neaktivní). Přidává také systémové senzory a senzory jednotlivých tepelných čerpadel, včetně teplot, proudu, výkonu a otáček. Booleovské hodnoty se zobrazí jako binární senzory. Integrace je pouze pro čtení.
 
 ### Odhad příkonu a spotřeby
 
